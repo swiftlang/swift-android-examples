@@ -12,11 +12,26 @@ Set `SWIFT_SDK` to the name of the Swift SDK for Android as `swift sdk list` sho
 
 ```shell
 $ SWIFT_SDK=swift-6.4.1-RELEASE_android
-$ TRIPLE=aarch64-unknown-linux-android28
+$ TRIPLE=aarch64-unknown-linux-android23
 $ swift build --build-tests --swift-sdk "$SWIFT_SDK" --triple "$TRIPLE"
 ```
 
-Each test target builds into its own `<Target>-test-runner` executable.
+For an x86-64 emulator or device, use `x86_64-unknown-linux-android23`. Each test target builds into its own `<Target>-test-runner` executable.
+
+## Start an emulator
+
+To run the tests on an emulator, install the [Android SDK command-line tools](https://developer.android.com/studio#command-line-tools-only), which need JDK 17 or later, and set `ANDROID_HOME` to the Android SDK. Then install the emulator, `adb` and a system image with `sdkmanager`, and create and start an emulator. The emulator runs at full speed only when its architecture matches your machine: use `arm64-v8a` on Apple silicon and `x86_64` on an x86-64 machine. For the emulator, use API level 33 or later: before Android 13, Swift Testing can't capture backtraces of failed tests.
+
+```shell
+$ ABI=arm64-v8a
+$ export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin"
+$ sdkmanager --install "emulator" "platform-tools" "system-images;android-33;default;$ABI"
+$ echo no | avdmanager create avd -n swift-tests -k "system-images;android-33;default;$ABI"
+$ emulator -avd swift-tests -no-window -no-snapshot -no-audio &
+$ adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
+```
+
+The emulator needs hardware virtualization. To use a device instead, [turn on USB debugging](https://developer.android.com/studio/debug/dev-options) on it and connect it. If more than one emulator or device is connected, set `ANDROID_SERIAL` to the one to use, as `adb devices` lists it.
 
 ## Copy the tests to the device
 
@@ -26,7 +41,7 @@ The test runner needs the libraries built for the package, the Swift runtime fro
 $ BIN="$(swift build --show-bin-path --swift-sdk "$SWIFT_SDK" --triple "$TRIPLE")"
 $ RESOURCES="$(swift sdk configure --show-configuration "$SWIFT_SDK" "$TRIPLE" \
     | sed -n 's/^swiftResourcesPath: //p')"
-$ mkdir -p android-tests
+$ mkdir android-tests
 $ cp "$BIN"/*-test-runner "$BIN"/*.so android-tests/
 $ cp "$RESOURCES"/android/*.so android-tests/
 $ cp "$ANDROID_NDK_HOME"/toolchains/llvm/prebuilt/*/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so android-tests/
@@ -45,6 +60,14 @@ $ adb shell "cd /data/local/tmp/android-tests && ./HelloWorldTests-test-runner -
 ✔ Test run with 1 test in 0 suites passed after 0.005 seconds.
 ```
 
-Options of Swift Testing go after the runner's name. To run only some tests, pass part of their names with `--filter`, such as `--filter example`.
+For XCTest tests, pass `--testing-library xctest` instead:
 
-Before Android 13 (API level 33), Swift Testing can't capture backtraces of failed tests. To start an emulator for tests, see [Running tests for Android](https://github.com/swiftlang/swift-testing/blob/main/Documentation/Android.md) in the Swift Testing repository.
+```shell
+$ adb shell "cd /data/local/tmp/android-tests && ./HelloWorldTests-test-runner --testing-library xctest"
+Test Case 'HelloWorldXCTests.testExample' passed (0.002 seconds)
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+```
+
+If a test target has both kinds of tests, run its runner once with each option.
+
+Options of Swift Testing go after the runner's name. To run only some tests, pass part of their names with `--filter`, such as `--filter example`.
