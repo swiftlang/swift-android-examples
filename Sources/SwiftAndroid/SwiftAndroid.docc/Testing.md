@@ -20,7 +20,7 @@ For an x86-64 emulator or device, use `x86_64-unknown-linux-android23`. Each tes
 
 ## Start an emulator
 
-To run the tests on an emulator, install the [Android SDK command-line tools](https://developer.android.com/studio#command-line-tools-only), which need JDK 17 or later, and set `ANDROID_HOME` to the Android SDK. Then install the emulator, `adb` and a system image with `sdkmanager`, and create and start an emulator. The emulator runs at full speed only when its architecture matches your machine: use `arm64-v8a` on Apple silicon and `x86_64` on an x86-64 machine. For the emulator, use API level 33 or later: before Android 13, Swift Testing can't capture backtraces of failed tests.
+To run the tests on an emulator, install the [Android SDK command-line tools](https://developer.android.com/studio#command-line-tools-only), which need JDK 17 or later, and set `ANDROID_HOME` to the Android SDK. Then install the emulator, `adb` and a system image with `sdkmanager`, and create and start an emulator. The emulator runs at full speed only when its architecture matches your machine: use `arm64-v8a` on Apple silicon and `x86_64` on an x86-64 machine. Earlier system images work too, but failing tests are easier to debug on API level 33 or later, where Swift Testing can capture backtraces.
 
 ```shell
 $ ABI=arm64-v8a
@@ -70,4 +70,4 @@ Test Case 'HelloWorldXCTests.testExample' passed (0.002 seconds)
 
 If a test target has both kinds of tests, run its runner once with each option.
 
-Options of Swift Testing go after the runner's name. To run only some tests, pass part of their names with `--filter`, such as `--filter example`.
+Options of Swift Testing go after the runner's name. To run only some tests, pass part of their names with `--filter`, such as `--filter example`. These options work only for Swift Testing, not XCTest. To run one XCTest test, pass its name instead, such as `HelloWorldTests.HelloWorldXCTests/testExample`.
