@@ -17,4 +17,5 @@ Build native libraries and apps for Android with Swift, from toolchain setup to 
 ### Guides
 
 - <doc:PortingPackages>
+- <doc:Testing>
 - <doc:Integration>
