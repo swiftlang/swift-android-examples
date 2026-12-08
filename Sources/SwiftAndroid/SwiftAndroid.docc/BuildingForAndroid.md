@@ -7,7 +7,7 @@ Cross-compile Swift code and package it into Android applications
 Swift on Android uses cross-compilation: you build on a macOS or Linux host, and the compiler produces native ARM or x86_64 binaries targeting Android.
 
 ```shell
-$ swift build --swift-sdk aarch64-unknown-linux-android28
+$ swift build --swift-sdk aarch64-unknown-linux-android23
 ```
 
 ## Conditional compilation
