@@ -56,6 +56,6 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.constraintlayout)
-    implementation("org.swift.swiftkit:swiftkit-core:+")
+    implementation("org.swift.swiftjava:swiftkit-core:0.7.1-SNAPSHOT")
     implementation(project(":hello-cpp-swift:swift-lib"))
 }

@@ -16,7 +16,7 @@ The project is structured into three main parts:
 
 Before you can build and run this project, you need to have the following installed:
 
-* **Basic setup**: Follow the Prerequisites and Setup instructions in [hello-swift-java/README.md](../hello-swift-java/README.md) to install JDK, Swiftly, Swift SDK for Android, and publish the swift-java packages locally.
+* **Basic setup**: Follow the Prerequisites and Setup instructions in [hello-swift-java/README.md](../hello-swift-java/README.md) to install the JDK, Swiftly, and the Swift SDK for Android.
 * **Android NDK**: Required to build the C++ library. Set the `ANDROID_NDK_HOME` environment variable to your NDK installation path.
 
 ## Setup and Configuration
@@ -75,7 +75,7 @@ This will create the `prebuilt/HelloWorldCpp.artifactbundle` directory containin
    val sum = com.example.hellocppswift.HelloCppSwift.addNumbers(10, 5)
    ```
 
-The Swift code is automatically wrapped with JNI bindings using the `swift-java` JExtract plugin, making it callable from Kotlin/Java code.
+The Swift target enables C++ interoperability and calls the calculator functions directly with C++ linkage. The Swift code is automatically wrapped with JNI bindings using the `swift-java` JExtract plugin, making it callable from Kotlin/Java code.
 
 ## Rebuilding the C++ Library
 
