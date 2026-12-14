@@ -29,6 +29,14 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        exclusiveContent {
+            forRepository {
+                maven("https://central.sonatype.com/repository/maven-snapshots/") {
+                    mavenContent { snapshotsOnly() }
+                }
+            }
+            filter { includeVersion("org.swift.swiftjava", "swiftkit-core", "0.7.1-SNAPSHOT") }
+        }
         mavenLocal()
         google()
         mavenCentral()

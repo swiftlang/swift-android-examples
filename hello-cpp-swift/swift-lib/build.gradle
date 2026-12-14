@@ -33,7 +33,7 @@ android {
 }
 
 dependencies {
-    implementation('org.swift.swiftkit:swiftkit-core:+')
+    implementation('org.swift.swiftjava:swiftkit-core:0.7.1-SNAPSHOT')
 }
 
 def getSwiftlyPath() {
@@ -100,6 +100,7 @@ def swiftRuntimeLibs = [
     "FoundationEssentials",
     "FoundationInternationalization",
     "_FoundationICU",
+    "swiftObservation",
     "swiftSynchronization"
 ]
 

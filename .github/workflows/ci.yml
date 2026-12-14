@@ -213,7 +213,7 @@ jobs:
           fi
 
       - name: Publish swift-java packages to local Maven
-        # The hashing-lib, weather-lib, and hello-cpp-swift/swift-lib modules
+        # The hashing-lib and weather-lib modules
         # depend on org.swift.swiftkit:swiftkit-core (via the "+" wildcard, so
         # they pick up whatever version swift-java publishes), which is not
         # published to a public Maven repo. The hashing-lib README documents
